@@ -1,0 +1,11 @@
+backend/
+database/
+hvac_all_datasets/
+models/
+data/
+docker-compose.yml
+*.docx
+*.db
+*.joblib
+.venv/
+__pycache__/

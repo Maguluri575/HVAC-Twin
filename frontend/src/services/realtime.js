@@ -16,10 +16,8 @@ class RealTimeService {
       return;
     }
 
-    const host = window.location.hostname || "localhost";
-    const port = 8000;
-    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const wsUrl = `${protocol}//${host}:${port}/ws/live`;
+    const apiBase = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+    const wsUrl = apiBase.replace(/^http/i, "ws") + "/ws/live";
 
     try {
       this.ws = new WebSocket(wsUrl);
@@ -67,7 +65,8 @@ class RealTimeService {
     this.pollingTimer = setInterval(async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:8000/hvac", {
+        const apiBase = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+        const res = await fetch(`${apiBase}/hvac`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (res.ok) {
