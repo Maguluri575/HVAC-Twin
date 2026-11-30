@@ -1,0 +1,1 @@
+export default function Placeholder({ title, children }) { return <div><h1 className="text-3xl font-black mb-1">{title}</h1><p className="text-slate-400 mb-5">Operational module connected to the live telemetry backend.</p><div className="card p-6">{children || "Select an HVAC unit to view real-time diagnostics."}</div></div> }

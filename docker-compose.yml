@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hvac
+      POSTGRES_USER: hvac
+      POSTGRES_PASSWORD: hvac
+    ports: ["5432:5432"]
+    volumes: [hvac_pg:/var/lib/postgresql/data]
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://hvac:hvac@postgres:5432/hvac
+      SECRET_KEY: change-this-in-production
+      CORS_ORIGINS: http://localhost:5173
+    ports: ["8000:8000"]
+    depends_on: [postgres]
+  frontend:
+    image: node:20
+    working_dir: /frontend
+    volumes: ["./frontend:/frontend"]
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  hvac_pg:

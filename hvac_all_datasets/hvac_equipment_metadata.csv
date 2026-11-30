@@ -1,0 +1,6 @@
+unit_id,manufacturer,model,building_id,floor,room,capacity_kw,rated_airflow_m3h,rated_power_kw,refrigerant_type,installation_date,serial_number,status
+HVAC-01,Daikin,VRV-X,Building-A,Floor-1,Room-101,45,1100,7.5,R410A,2021-03-15,SN-A001,Active
+HVAC-02,Carrier,AquaEdge,Building-A,Floor-2,Room-201,50,1200,8.2,R410A,2020-07-20,SN-A002,Active
+HVAC-03,Trane,Sintesis,Building-A,Floor-3,Room-301,60,1400,9.5,R134a,2019-11-10,SN-A003,Active
+HVAC-04,Mitsubishi,City Multi,Building-B,Floor-1,Room-105,40,1000,6.8,R410A,2022-01-12,SN-B001,Active
+HVAC-05,Johnson Controls,YORK,Building-B,Floor-2,Room-205,55,1250,8.8,R410A,2020-02-05,SN-B002,Active

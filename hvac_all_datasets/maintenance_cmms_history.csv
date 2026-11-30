@@ -1,0 +1,9 @@
+maintenance_id,unit_id,date,maintenance_type,action,component,technician_hours,maintenance_cost_eur,downtime_hours,work_order_status,failure_cause
+M0001,HVAC-01,2026-01-14,Preventive,Fan inspection,Fan,2,145,0,Completed,Normal wear
+M0002,HVAC-02,2026-01-28,Corrective,Replace filter,Filter,1,85,3,Completed,Low airflow
+M0003,HVAC-03,2026-02-10,Corrective,Inspect compressor,Compressor,4,620,6,Completed,Compressor fault
+M0004,HVAC-04,2026-02-22,Preventive,Pressure check,Refrigerant circuit,2,180,0,Completed,Pressure deviation
+M0005,HVAC-05,2026-03-05,Corrective,Replace fan belt,Fan belt,2,120,4,Completed,High vibration
+M0006,HVAC-01,2026-03-19,Preventive,Coil cleaning,Coil,2,95,0,Completed,Planned maintenance
+M0007,HVAC-02,2026-04-02,Corrective,Airflow diagnosis,Duct/filter,3,210,5,Completed,Low airflow
+M0008,HVAC-03,2026-04-18,Preventive,Compressor service,Compressor,5,350,0,Completed,Scheduled service
