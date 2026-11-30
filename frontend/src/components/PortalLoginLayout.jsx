@@ -197,10 +197,17 @@ export default function PortalLoginLayout({ portalKey }) {
 
       completeSession(res.data, config.key);
     } catch (err) {
-      setError(
-        err?.response?.data?.detail ||
-          "Authentication failed. Check your email, password, and selected portal."
-      );
+      if (!err?.response) {
+        const targetApi = api.defaults.baseURL || "http://localhost:8000";
+        setError(
+          `Cannot reach backend server (${targetApi}). Deploy your backend on Render/Railway and set VITE_API_URL in Vercel (or run locally).`
+        );
+      } else {
+        setError(
+          err.response?.data?.detail ||
+            "Authentication failed. Check your email, password, and selected portal."
+        );
+      }
     } finally {
       setLoading(false);
     }
